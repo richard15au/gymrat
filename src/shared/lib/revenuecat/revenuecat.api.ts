@@ -72,11 +72,13 @@ export interface RevenueCatApiError {
 
 export class RevenueCatApiClient {
   private baseUrl: string;
-  private headers: Record<string, string>;
 
   constructor() {
     this.baseUrl = RevenueCatConfig.getApiBaseUrl();
-    this.headers = RevenueCatConfig.getApiHeaders();
+  }
+
+  private get headers(): Record<string, string> {
+    return RevenueCatConfig.getApiHeaders();
   }
 
   /**
