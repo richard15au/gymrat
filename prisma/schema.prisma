@@ -48,6 +48,10 @@ model User {
   // Training programs
   programEnrollments UserProgramEnrollment[]
 
+  // Nutrition & Calorie Deficit Coaching
+  nutritionProfile NutritionProfile?
+  mealLogs         MealLog[]
+
   @@map("user")
 }
 
@@ -731,4 +735,48 @@ enum ProgramVisibility {
   DRAFT
   PUBLISHED
   ARCHIVED
+}
+
+// ========================================
+// NUTRITION & CALORIE DEFICIT COACHING
+// ========================================
+
+model NutritionProfile {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg            Float?
+  heightCm            Float?
+  age                 Int?
+  sex                 String?  @default("male") // male, female, other
+  activityLevel       String   @default("moderate") // sedentary, light, moderate, active, very_active
+  goal                String   @default("cut") // cut, maintain, bulk
+  deficitCalories     Int      @default(400) // daily deficit when goal == "cut"
+  dailyCalorieTarget  Int      @default(2000)
+  dailyProteinGrams   Int      @default(160)
+  dailyCarbsGrams     Int      @default(180)
+  dailyFatGrams       Int      @default(65)
+  dietaryRestrictions String?  @db.Text
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("nutrition_profiles")
+}
+
+model MealLog {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  mealType     String   @default("snack") // breakfast, lunch, dinner, snack
+  calories     Int
+  proteinGrams Int      @default(0)
+  carbsGrams   Int      @default(0)
+  fatGrams     Int      @default(0)
+  notes        String?  @db.Text
+  loggedAt     DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@index([userId, loggedAt])
+  @@map("meal_logs")
 }

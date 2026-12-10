@@ -34,6 +34,11 @@ export const env = createEnv({
 
     // App Store Connect campaign provider token (App Analytics → Campaigns), used by /download
     APP_STORE_PROVIDER_TOKEN: z.string().optional(),
+
+    // OmniRoute (OpenAI-compatible gateway for Vercel AI SDK)
+    OMNIROUTE_BASE_URL: z.string().url().optional(),
+    OMNIROUTE_API_KEY: z.string().optional(),
+    OMNIROUTE_MODEL: z.string().optional(),
   },
   /**
    * If you add `client` environment variables, you need to add them to

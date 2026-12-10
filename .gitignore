@@ -53,3 +53,13 @@ scripts/personal/
 product-development/
 .claude/
 .cache/
+
+# --- rich-plugin ---
+.env
+.env.*
+!.env.example
+.agents/logs/
+.claude/logs/
+.worktrees/
+# --- end rich-plugin ---
+.agents/plugins/ecc

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/features/layout/Header";
 import { Footer } from "@/features/layout/Footer";
 import { BottomNavigation } from "@/features/layout/BottomNavigation";
+import { GymBuddyDrawer } from "@/features/gym-buddy/ui/GymBuddyDrawer";
 
 interface RootLayoutProps {
   params: Promise<{ locale: string }>;
@@ -16,6 +17,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       {/* pb-16 clears the docked BottomNavigation, which is fixed at every width. */}
       <div className="flex-1 flex flex-col pb-16">{children}</div>
       <BottomNavigation />
+      <GymBuddyDrawer />
       <Footer />
     </div>
   );
