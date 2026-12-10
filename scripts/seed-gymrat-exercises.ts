@@ -607,10 +607,21 @@ async function linkAttribute(exerciseId: string, name: ExerciseAttributeNameEnum
   });
 }
 
+function getYouTubeThumbnail(videoUrl?: string): string | null {
+  if (!videoUrl) return null;
+  try {
+    const id = new URL(videoUrl).searchParams.get("v");
+    return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   console.log(`Seeding ${EXERCISES.length} curated GymRat exercises...`);
 
   for (const item of EXERCISES) {
+    const thumbnailUrl = getYouTubeThumbnail(item.videoUrl);
     const exercise = await prisma.exercise.upsert({
       where: { slugEn: item.slug },
       update: {
@@ -621,6 +632,7 @@ async function main() {
         description: item.description,
         descriptionEn: item.description,
         fullVideoUrl: item.videoUrl ?? null,
+        fullVideoImageUrl: thumbnailUrl,
       },
       create: {
         slug: item.slug,
@@ -632,6 +644,7 @@ async function main() {
         description: item.description,
         descriptionEn: item.description,
         fullVideoUrl: item.videoUrl ?? null,
+        fullVideoImageUrl: thumbnailUrl,
       },
     });
 
