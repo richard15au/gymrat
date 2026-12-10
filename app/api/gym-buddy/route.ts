@@ -4,8 +4,8 @@ import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage }
 
 import { prisma } from "@/shared/lib/prisma";
 import { getMobileCompatibleSession } from "@/shared/api/mobile-auth";
-import { getOmniRouteConfig, getOmniRouteModel } from "@/features/gym-buddy/lib/omniroute";
 import { calculateNutritionTargets } from "@/features/gym-buddy/lib/nutrition-math";
+import { getAiProviderConfig, getGymBuddyModel } from "@/features/gym-buddy/lib/ai-provider";
 
 export const maxDuration = 60;
 
@@ -30,11 +30,11 @@ const SYSTEM_PROMPT = [
 ].join("\n");
 
 export async function POST(req: NextRequest) {
-  if (!getOmniRouteConfig()) {
+  if (!getAiProviderConfig()) {
     return new Response(
       JSON.stringify({
-        error: "OMNIROUTE_NOT_CONFIGURED",
-        message: "Set OMNIROUTE_BASE_URL, OMNIROUTE_API_KEY, and OMNIROUTE_MODEL in your environment to enable Gym Buddy.",
+        error: "AI_NOT_CONFIGURED",
+        message: "Set DEEPSEEK_API_KEY in your environment variables to enable Gym Buddy.",
       }),
       { status: 503, headers: { "Content-Type": "application/json" } },
     );
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     const userId = session?.user?.id ?? null;
 
     const result = streamText({
-      model: getOmniRouteModel(body.model),
+      model: getGymBuddyModel(body.model),
       system: SYSTEM_PROMPT,
       messages: await convertToModelMessages(messages),
       stopWhen: stepCountIs(5),
@@ -283,7 +283,7 @@ export async function POST(req: NextRequest) {
     return new Response(
       JSON.stringify({
         error: "GYM_BUDDY_ERROR",
-        message: error instanceof Error ? error.message : "Failed to reach OmniRoute model.",
+        message: error instanceof Error ? error.message : "Failed to reach DeepSeek API.",
       }),
       { status: 500, headers: { "Content-Type": "application/json" } },
     );

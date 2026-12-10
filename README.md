@@ -1,6 +1,6 @@
 # GymRat — AI Gym Buddy & Calorie Deficit Coach
 
-A mobile-first fitness and nutrition web app (PWA) combining **1,200+ exercise how-to video tutorials**, a **workout session logger**, a **Calorie Deficit & Meal Tracker**, and a **live streaming AI Gym Buddy** built with the **Vercel AI SDK** and **OmniRoute**.
+A mobile-first fitness and nutrition web app (PWA) combining **1,200+ exercise how-to video tutorials**, a **workout session logger**, a **Calorie Deficit & Meal Tracker**, and a **live streaming AI Gym Buddy** built with the **Vercel AI SDK** and **DeepSeek API**.
 
 > **Live Demo:** _Coming soon (Vercel deployment)_  
 > **Base:** Built on top of the open-source [Snouzy/workout-cool](https://github.com/Snouzy/workout-cool) platform (MIT License), extended with full-stack AI coaching and calorie-deficit nutrition tracking.
@@ -9,9 +9,9 @@ A mobile-first fitness and nutrition web app (PWA) combining **1,200+ exercise h
 
 ## Key Features
 
-### Live AI Gym Buddy & Food Coach (Vercel AI SDK + OmniRoute)
+### Live AI Gym Buddy & Food Coach (Vercel AI SDK + DeepSeek)
 - Accessible anywhere in the app via the floating mobile-first **Gym Buddy** bottom sheet (`GymBuddyDrawer`) and inline on the **Nutrition** screen.
-- Powered by the **Vercel AI SDK** (`streamText`, `useChat`, `DefaultChatTransport`, multi-step tool calling) connected to an OpenAI-compatible **OmniRoute** gateway.
+- Powered by the **Vercel AI SDK** (`streamText`, `useChat`, `DefaultChatTransport`, multi-step tool calling) connected directly to the **DeepSeek API** (`deepseek-chat`).
 - **5 live agent tools** connected directly to PostgreSQL via Prisma:
   - `searchExerciseTutorials` — pulls matching exercises and video demo URLs from the exercise library.
   - `calculateCalorieDeficit` — computes Mifflin-St Jeor BMR, TDEE, daily calorie deficit, and high-protein macro targets.
@@ -36,7 +36,7 @@ A mobile-first fitness and nutrition web app (PWA) combining **1,200+ exercise h
 | Layer | Technology |
 | --- | --- |
 | Framework | Next.js 16 (App Router, Server Actions), React 19, TypeScript |
-| AI / Agent | Vercel AI SDK (`ai`, `@ai-sdk/react`, `@ai-sdk/openai-compatible`) + OmniRoute |
+| AI / Agent | Vercel AI SDK (`ai`, `@ai-sdk/react`, `@ai-sdk/openai-compatible`) + DeepSeek API |
 | Database | PostgreSQL + Prisma ORM |
 | Styling & UI | Tailwind CSS, Radix UI, shadcn/ui, Lucide Icons |
 | Auth | Better Auth (Web + Mobile-compatible sessions) |
@@ -56,11 +56,10 @@ A mobile-first fitness and nutrition web app (PWA) combining **1,200+ exercise h
    ```bash
    cp .env.example .env
    ```
-   Fill in your PostgreSQL `DATABASE_URL`, Better Auth secrets, Google OAuth credentials (optional), and OmniRoute settings:
+   Fill in your PostgreSQL `DATABASE_URL`, Better Auth secrets, Google OAuth credentials (optional), and DeepSeek API key:
    ```env
-   OMNIROUTE_BASE_URL="https://your-omniroute-host/v1"
-   OMNIROUTE_API_KEY="your-omniroute-api-key"
-   OMNIROUTE_MODEL="default"
+   DEEPSEEK_API_KEY="sk-your-deepseek-api-key"
+   DEEPSEEK_MODEL="deepseek-chat"
    ```
 
 3. **Push schema & seed sample exercises**
@@ -81,7 +80,7 @@ A mobile-first fitness and nutrition web app (PWA) combining **1,200+ exercise h
 
 1. Import `richard15au/gymrat` in [Vercel](https://vercel.com/new).
 2. Connect a PostgreSQL database (e.g., **Neon** or **Supabase**) and set `DATABASE_URL`.
-3. Add `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`, `OMNIROUTE_BASE_URL`, `OMNIROUTE_API_KEY`, and `OMNIROUTE_MODEL` in Vercel Project Settings → Environment Variables.
+3. Add `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`, and `DEEPSEEK_API_KEY` in Vercel Project Settings → Environment Variables.
 4. Deploy — Vercel automatically runs `prisma generate` on install and builds the Next.js app.
 
 ---
