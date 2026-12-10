@@ -5,29 +5,12 @@ import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage }
 import { prisma } from "@/shared/lib/prisma";
 import { getMobileCompatibleSession } from "@/shared/api/mobile-auth";
 import { calculateNutritionTargets } from "@/features/gym-buddy/lib/nutrition-math";
+import { buildGymBuddySystemPrompt, DEEPSEEK_CHAT_SETTINGS } from "@/features/gym-buddy/lib/coach-skills";
 import { getAiProviderConfig, getGymBuddyModel } from "@/features/gym-buddy/lib/ai-provider";
 
 export const maxDuration = 60;
 
-const SYSTEM_PROMPT = [
-  "You are GymRat Buddy, a supportive, practical live gym partner and calorie-deficit nutrition coach built into Workout.cool.",
-  "",
-  "Your job:",
-  "1. Exercise coaching & how-to videos: Give concise, actionable form cues, breathing tips, and exercise swaps.",
-  "   Whenever a user asks how to do an exercise or wants exercises for a muscle group, call `searchExerciseTutorials`",
-  "   to pull real exercises and video links from the app's library.",
-  "2. Calorie deficit & food coaching: Help users hit a sustainable calorie deficit without losing muscle.",
-  "   Prioritize high-protein, high-satiety, realistic everyday foods.",
-  "   When a user shares stats (weight, height, age, goal), call `calculateCalorieDeficit`.",
-  "   When they tell you what they ate, call `logMeal`.",
-  "   Before suggesting what to eat next, call `getTodayNutritionSummary` so your food ideas fit remaining calories and protein.",
-  "3. Workout awareness: Use `getRecentWorkouts` when asked about recovery, next sessions, or training vs rest-day nutrition.",
-  "",
-  "Style:",
-  "- Direct, encouraging gym-buddy tone—never preachy, no fluff.",
-  "- Keep responses scannable with short bullet points and exact numbers (calories, protein grams, sets/reps).",
-  "- If a tool returns exercise video URLs or app links, include them cleanly so the user can watch the demo immediately.",
-].join("\n");
+const SYSTEM_PROMPT = buildGymBuddySystemPrompt();
 
 export async function POST(req: NextRequest) {
   if (!getAiProviderConfig()) {
@@ -50,8 +33,9 @@ export async function POST(req: NextRequest) {
     const result = streamText({
       model: getGymBuddyModel(body.model),
       system: SYSTEM_PROMPT,
+      temperature: DEEPSEEK_CHAT_SETTINGS.temperature,
       messages: await convertToModelMessages(messages),
-      stopWhen: stepCountIs(5),
+      stopWhen: stepCountIs(DEEPSEEK_CHAT_SETTINGS.maxSteps),
       tools: {
         searchExerciseTutorials: tool({
           description: "Search the workout database for exercises and their how-to video demonstrations.",
