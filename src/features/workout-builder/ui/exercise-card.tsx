@@ -173,7 +173,7 @@ export function ExerciseCard({ exercise, muscle, onShuffle, onPick, onDelete }: 
         </CardContent>
       </Card>
       {/* Video Modal */}
-      {exercise.fullVideoUrl && <ExerciseVideoModal exercise={exercise} onOpenChange={setShowVideo} open={showVideo} />}
+      <ExerciseVideoModal exercise={exercise} onOpenChange={setShowVideo} open={showVideo} />
     </TooltipProvider>
   );
 }

@@ -216,7 +216,7 @@ export function WorkoutSessionSets({
                 </div>
               </div>
               {/* Modale vidéo */}
-              {details && details.fullVideoUrl && videoModal.open && videoModal.exerciseId === ex.id && (
+              {details && videoModal.open && videoModal.exerciseId === ex.id && (
                 <ExerciseVideoModal
                   exercise={details}
                   onOpenChange={(open) => setVideoModal({ open, exerciseId: open ? ex.id : undefined })}

@@ -116,7 +116,24 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
                   <video autoPlay className="w-full h-full object-contain bg-black" controls poster="" src={videoUrl} />
                 )
               ) : (
-                <div className="text-white text-center p-8">{t("workout_builder.exercise.no_video_available")}</div>
+                <div className="relative w-full h-full flex flex-col items-center justify-center bg-slate-950 p-4">
+                  {exercise.fullVideoImageUrl && (
+                    <img
+                      alt={title ?? "Exercise demo"}
+                      className="max-h-full max-w-full object-contain rounded-lg opacity-85"
+                      src={exercise.fullVideoImageUrl}
+                    />
+                  )}
+                  <a
+                    className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-emerald-700"
+                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${title ?? ""} proper form tutorial`)}`}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <span>Watch How-To on YouTube</span>
+                  </a>
+                </div>
               )}
             </div>
 
