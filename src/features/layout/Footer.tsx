@@ -1,4 +1,4 @@
-import { Github, Mail, Twitter } from "lucide-react";
+import { Github } from "lucide-react";
 import { getI18n } from "locales/server";
 import { TFunction } from "locales/client";
 
@@ -7,33 +7,16 @@ import { paths } from "@/shared/constants/paths";
 import { WorkoutSessionTimer } from "@/features/workout-session/ui/workout-session-timer";
 import UserLeaderboardPosition from "@/features/leaderboard/ui/user-leaderboard-position";
 import { Link } from "@/components/ui/link";
-import { DiscordSvg } from "@/components/svg/DiscordSvg";
 
 const SOCIAL_LINKS = [
   {
-    href: "https://github.com/Snouzy/workout-cool",
+    href: "https://github.com/richard15au/gymrat",
     icon: Github,
     label: "GitHub",
-  },
-  {
-    href: "https://x.com/snouzy_biceps",
-    icon: Twitter,
-    label: "Twitter/X",
-  },
-  {
-    href: "mailto:coolworkout6@gmail.com",
-    icon: Mail,
-    label: "Email",
-  },
-  {
-    href: "https://discord.gg/NtrsUBuHUB",
-    icon: DiscordSvg,
-    label: "Discord",
   },
 ];
 
 const NAVIGATION = (t: TFunction) => [
-  { name: t("commons.donate"), href: "https://ko-fi.com/workoutcool" },
   { name: t("commons.about"), href: "/about" },
   { name: t("commons.privacy"), href: paths.privacy, hideOnMobile: true },
 ];

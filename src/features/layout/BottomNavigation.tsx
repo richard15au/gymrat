@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Dumbbell, Grid, Hammer, Crown, Activity, Utensils } from "lucide-react";
+import { Dumbbell, Grid, Hammer, Activity, Utensils } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 
 import { cn } from "@/shared/lib/utils";
@@ -66,17 +66,6 @@ export function BottomNavigation() {
       icon: Utensils,
       description: "Calorie deficit & meal tracker",
       isActive: pathname.includes("/nutrition"),
-    },
-    {
-      id: "premium",
-      label: t("bottom_navigation.premium"),
-      shortLabel: t("bottom_navigation.premium"),
-      mobileLabel: t("bottom_navigation.premium"),
-      href: `/${locale}/premium`,
-      icon: Crown,
-      emoji: "WorkoutCoolRich.png",
-      description: t("bottom_navigation.premium_tooltip"),
-      isActive: pathname.includes("/premium"),
     },
   ];
 
