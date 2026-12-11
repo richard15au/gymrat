@@ -8,26 +8,12 @@ import { useSession } from "@/features/auth/lib/auth-client";
 
 
 export function usePremiumStatus() {
-  const { data: session } = useSession();
-
-  return useQuery({
-    queryKey: ["premium-status", session?.user?.id],
-    queryFn: async (): Promise<PremiumStatus> => {
-      if (!session?.user?.id) {
-        return { isPremium: false };
-      }
-
-      const response = await fetch("/api/premium/status");
-      if (!response.ok) {
-        throw new Error("Failed to fetch premium status");
-      }
-
-      return response.json();
-    },
-    enabled: !!session?.user?.id,
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    gcTime: 10 * 60 * 1000, // 10 minutes
-  });
+  return {
+    data: { isPremium: true } as PremiumStatus,
+    isLoading: false,
+    isPending: false,
+    error: null,
+  };
 }
 
 export function useSubscription() {
@@ -53,8 +39,7 @@ export function useSubscription() {
   });
 }
 
-// Simple boolean check - most common use case
+// Simple boolean check - all features are free in GymRat
 export function useIsPremium(): boolean {
-  const { data: premiumStatus } = usePremiumStatus();
-  return premiumStatus?.isPremium ?? false;
+  return true;
 }

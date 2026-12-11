@@ -15,31 +15,9 @@ import { prisma } from "@/shared/lib/prisma";
  */
 export class PremiumService {
   /**
-   * Check if user has premium access
+   * All features are unlocked for free in GymRat.
    */
-  static async checkUserPremiumStatus(userId: string): Promise<PremiumStatus> {
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      // select: {
-      //   isPremium: true,
-      //   subscriptions: {
-      //     where: { status: "ACTIVE" },
-      //     select: {
-      //       currentPeriodEnd: true,
-      //       plan: {
-      //         select: { id: true },
-      //       },
-      //     },
-      //     orderBy: { createdAt: "desc" },
-      //     take: 1,
-      //   },
-      // },
-    });
-
-    if (!user || !user.isPremium) {
-      return { isPremium: false };
-    }
-
+  static async checkUserPremiumStatus(_userId: string): Promise<PremiumStatus> {
     return { isPremium: true };
   }
 
